@@ -54,4 +54,18 @@ with tempfile.TemporaryDirectory(prefix='bookAudio-language-', dir=os.environ['T
         print('English/Russian native GUI, automatic splitting, validation and completion: PASS', flush=True)
     finally:
         russian.destroy_dialog()
+    set_language('zh_CN')
+    chinese = BookDialog(None, [], {'language': 'zh_CN'}, preferences_dir=False)
+    try:
+        assert chinese.GetTitle() == 'Book Audio — 文本转 MP3'
+        assert chinese.startButton.GetLabel() == '开始(&S)'
+        assert chinese.splitMode.GetStrings() == ['自动', '按书籍结构', '每本书一个文件']
+        chinese.on_start(None)
+        assert chinese.status.GetValue() == '请至少添加一个文件。'
+        chinese.output.SetValue(temp)
+        chinese.conversion_finished({'count': 2}, None)
+        assert chinese.status.GetValue().startswith('完成。已创建 MP3：2')
+        print('Simplified Chinese native GUI, validation and completion: PASS', flush=True)
+    finally:
+        chinese.destroy_dialog()
         app.Destroy()

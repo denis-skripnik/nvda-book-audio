@@ -3,12 +3,12 @@
 <p>一款无障碍的 NVDA 插件，用于将书籍转换为 MP3 有声书。</p>
 <p><strong>作者：</strong> Denis Skripnik — [X](https://x.com/denis_skripnik) · [Telegram](https://t.me/blind_dev) · [网站](https://blinddev.xyz)。</p>
 <p>[下载最新版本](https://github.com/denis-skripnik/nvda-book-audio/releases) · [俄语说明](README.ru.md) · [兼容性说明](docs/COMPATIBILITY.md)</p>
-<p>当前版本：<strong>0.1.9 (preview)</strong>。</p>
+<p>当前版本：<strong>0.1.10 (preview)</strong>。</p>
 <p>此版本还修复了 <strong>NVDA 2026.3.1rc1</strong> 上的语音加载问题，改为从 NVDA 而非插件私有的 Python 目录中解析 WinRT 投影资源。</p>
 <p>使用 NVDA 中已安装的语音合成器和语音库，将 TXT、FB2、FB2.ZIP 以及基于文本的 PDF 文档转换为分章 MP3 文件。此构建版本面向 <strong>NVDA 2026.2 或 2026.3、Windows x64、Python 3.13</strong>。已内置 Python 和 MP3 编码组件，无需单独安装 Python 或 FFmpeg。</p>
 <h2>打开与配置</h2>
-<p>安装 <code>bookAudio-0.1.9.nvda-addon</code> 并重启 NVDA。打开 <strong>NVDA → 工具 → Book Audio — 文本转 MP3</strong>，或按下 <strong>NVDA+Windows+A</strong>。如需重新分配快捷键，请前往 <strong>偏好设置 → 输入手势</strong>，在 <strong>Book Audio</strong> 分类下找到 <strong>打开 Book Audio 窗口</strong> 命令。用户手势映射由 NVDA 管理，不会保存在本插件中。</p>
-<p>界面语言跟随 NVDA 的语言设置：俄语版 NVDA 显示俄语，英语及其他 NVDA 语言显示英语。更改 NVDA 界面语言后请重启 NVDA。插件的内部标识符保持为 <code>bookAudio</code>，因此此版本会覆盖更新先前的安装，而不会创建重复的插件。</p>
+<p>安装 <code>bookAudio-0.1.10.nvda-addon</code> 并重启 NVDA。打开 <strong>NVDA → 工具 → Book Audio — 文本转 MP3</strong>，或按下 <strong>NVDA+Windows+A</strong>。如需重新分配快捷键，请前往 <strong>偏好设置 → 输入手势</strong>，在 <strong>Book Audio</strong> 分类下找到 <strong>打开 Book Audio 窗口</strong> 命令。用户手势映射由 NVDA 管理，不会保存在本插件中。</p>
+<p>界面语言跟随 NVDA 的语言设置：俄语版 NVDA 显示俄语，简体中文版 NVDA 显示简体中文，其他 NVDA 语言显示英语。更改 NVDA 界面语言后请重启 NVDA。插件的内部标识符保持为 <code>bookAudio</code>，因此此版本会覆盖更新先前的安装，而不会创建重复的插件。</p>
 <p>1. 选择 <strong>添加文件</strong>。您可以一次选择多个文件，也可以多次按下此按钮按顺序追加文件。重复路径会被忽略；如需移除队列中不需要的文件，请将其删除。</p>
 <p>2. 选择一个已存在的输出文件夹。</p>
 <p>3. 选择拆分模式。<strong>自动</strong> 会优先使用实际的 FB2 章节标题（也包括 FB2.ZIP 内的文件）或可用的本地 PDF 书签。如果没有结构化标题，则会查找以 <strong>Глава</strong>、<strong>Часть</strong>、<strong>Chapter</strong> 或 <strong>Part</strong> 开头的编号行（不区分界面语言，忽略大小写）。<strong>按书籍结构</strong> 仅使用结构标题/书签，否则将正文作为单个音频轨道。<strong>每本书一个文件</strong> 会禁用拆分。此处没有可编辑的章节前缀输入框。</p>

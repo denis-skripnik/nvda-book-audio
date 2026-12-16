@@ -6,7 +6,7 @@ An accessible NVDA add-on for turning books into MP3 audiobooks.
 
 [Download the latest release](https://github.com/denis-skripnik/nvda-book-audio/releases) · [Russian documentation](README.ru.md) · [Compatibility notes](docs/COMPATIBILITY.md)
 
-Current version: **0.1.9 (preview)**.
+Current version: **0.1.10 (preview)**.
 
 This version also fixes voice loading on **NVDA 2026.3.1rc1** by resolving its WinRT projection resources from NVDA rather than the add-on's private Python directory.
 
@@ -14,9 +14,9 @@ Turn TXT, FB2, FB2.ZIP and text-based PDF documents into chapter MP3 files using
 
 ## Open and configure
 
-Install `bookAudio-0.1.9.nvda-addon` and restart NVDA. Open **NVDA → Tools → Book Audio — Text to MP3**, or press **NVDA+Windows+A**. Reassign this command in **Preferences → Input gestures**, under **Book Audio**, command **Open the Book Audio window**. User gesture mappings are handled by NVDA, not stored by this add-on.
+Install `bookAudio-0.1.10.nvda-addon` and restart NVDA. Open **NVDA → Tools → Book Audio — Text to MP3**, or press **NVDA+Windows+A**. Reassign this command in **Preferences → Input gestures**, under **Book Audio**, command **Open the Book Audio window**. User gesture mappings are handled by NVDA, not stored by this add-on.
 
-The interface follows NVDA's language: Russian for Russian NVDA, English for English and other NVDA languages. Restart NVDA after changing its interface language. The add-on's internal identifier remains `bookAudio`, so this version updates the previous installation rather than creating a duplicate add-on.
+The interface follows NVDA's language: Russian for Russian NVDA, Simplified Chinese for Chinese (China)/Hans NVDA, and English for other languages. Restart NVDA after changing its interface language. The add-on's internal identifier remains `bookAudio`, so this version updates the previous installation rather than creating a duplicate add-on.
 
 1. Choose **Add files**. You can select multiple files at once or press this button repeatedly to append files in order. Duplicate paths are ignored; remove unwanted files from the queue.
 2. Choose an existing output folder.

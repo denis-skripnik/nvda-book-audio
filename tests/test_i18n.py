@@ -34,6 +34,51 @@ class LocalizationTests(unittest.TestCase):
             compiler.compile_catalog(source, target)
             self.assertEqual(target.read_bytes(), data)
 
+    def test_simplified_chinese_selection_and_traditional_fallback(self):
+        import i18n
+        self.addCleanup(i18n.set_language, 'ru')
+        for locale in ('zh_CN', 'zh-CN', 'zh_Hans', 'zh_Hans_CN', 'zh'):
+            with self.subTest(locale=locale):
+                i18n.set_language(locale)
+                self.assertEqual(i18n._('Книга'), '书籍')
+                self.assertEqual(i18n._('Book Audio — текст в MP3'), 'Book Audio — 文本转 MP3')
+        for locale in ('zh_TW', 'zh_HK', 'zh_Hant', 'fr'):
+            i18n.set_language(locale)
+            self.assertEqual(i18n._('Книга'), 'Book')
+
+    def test_chinese_catalog_has_all_messages_and_safe_placeholders(self):
+        from string import Formatter
+        english = json.loads((ROOT / 'addon/locale/en/LC_MESSAGES/nvda.json').read_text(encoding='utf-8'))
+        path = ROOT / 'addon/locale/zh_CN/LC_MESSAGES/nvda.mo'
+        with path.open('rb') as stream:
+            catalog = gettext.GNUTranslations(stream)
+        self.assertEqual(catalog.info()['language'], 'zh_CN')
+        self.assertEqual(set(catalog._catalog) - {''}, set(english))
+        formatter = Formatter()
+        def fields(text):
+            return sorted((name, spec, conv) for _, name, spec, conv in formatter.parse(text) if name is not None)
+        for source in english:
+            translated = catalog.gettext(source)
+            self.assertTrue(translated.strip())
+            self.assertEqual(fields(source), fields(translated), source)
+            if '|' in source:
+                self.assertEqual(source.split('|', 1)[1], translated.split('|', 1)[1])
+
+    def test_real_worker_chinese_status_and_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'empty.txt'
+            source.write_text('', encoding='utf-8')
+            request = Path(tmp) / 'request.json'
+            request.write_text(json.dumps({'language': 'zh_CN', 'nvda': 'C:/Program Files/NVDA',
+                'config': tmp, 'driver': 'espeak', 'action': 'convert', 'files': [str(source)],
+                'output': tmp, 'voice': '', 'rate': 50}), encoding='utf-8')
+            result = subprocess.run([str(PLUGIN / 'runtime/python.exe'), str(PLUGIN / 'worker.py'), str(request)],
+                                    capture_output=True, timeout=30)
+            events = [json.loads(line) for line in result.stdout.decode().splitlines() if line.startswith('{')]
+            self.assertEqual(events[0]['message'], '正在读取第 1 个文件，共 1 个：empty.txt')
+            self.assertEqual(events[-1]['message'], '文件“empty.txt”中没有可供朗读的文本。')
+            self.assertNotEqual(result.returncode, 0)
+
     def test_core_messages_and_named_status_placeholders(self):
         import i18n
         import documents

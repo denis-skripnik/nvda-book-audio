@@ -1,4 +1,4 @@
-"""Russian source messages with English fallback for every non-Russian locale.
+"""Russian source messages with Simplified Chinese and English catalogs.
 
 The wrapper resolves the translator at call time, including after worker bootstrap.
 Missing or invalid English catalogs deliberately raise, never silently use Russian.
@@ -12,9 +12,12 @@ _translator = gettext.NullTranslations()
 
 def set_language(language):
     global _translator
-    base = str(language or 'en').replace('-', '_').split('_', 1)[0].lower()
+    locale = str(language or 'en').replace('-', '_').lower()
+    base = locale.split('_', 1)[0]
+    simplified = locale in ('zh', 'zh_cn', 'zh_hans') or locale.startswith(('zh_cn_', 'zh_hans_'))
+    catalog = 'zh_CN' if simplified else 'en'
     translator = gettext.NullTranslations() if base == 'ru' else gettext.translation(
-        'nvda', localedir=str(LOCALE_DIR), languages=['en'], fallback=False,
+        'nvda', localedir=str(LOCALE_DIR), languages=[catalog], fallback=False,
     )
     _translator = translator
 

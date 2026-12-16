@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 ADDON = ROOT / 'addon'
-VERSION = '0.1.9'
+VERSION = '0.1.10'
 
 
 def html_document(markdown, language='ru'):

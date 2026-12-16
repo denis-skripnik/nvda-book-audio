@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10 — Preview
+
+- Add Simplified Chinese interface and help contributed by Alan86024 in PR #1.
+- Select the Chinese catalog for Chinese (China)/Hans locales in the dialog and isolated worker; retain Russian and English fallback behavior.
+- Validate translation placeholders, file-filter syntax and packaged catalogs. Audio settings and document splitting are unchanged.
+
 ## 0.1.9 — Preview
 
 - Fix voice loading on NVDA 2026.3.1rc1: preload the shipped WinRT projection namespaces against NVDA's actual resource directory before NVDAHelper initialization.
